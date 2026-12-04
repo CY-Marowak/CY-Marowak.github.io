@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
@@ -15,8 +15,9 @@
     header p { margin: 0; font-weight: 600; letter-spacing: .04em }
     h2 { font-size: 1.25rem; margin: 2.5rem 0 .75rem }
     ul { margin: 0; padding: 0; list-style: none; border-top: 2px solid #192231 }
-    li { border-bottom: 1px solid #bcc1ca }
+    li { display: flex; align-items: stretch; border-bottom: 1px solid #bcc1ca }
     a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.35rem .5rem; color: inherit; text-decoration: none }
+    li > a:first-child { flex: 1 }
     a:hover, a:focus-visible { background: #e9edff; color: #222e9b }
     a:focus-visible { outline: 3px solid #304aca; outline-offset: 2px }
     strong { display: block; font-size: clamp(1.25rem, 3vw, 1.65rem) }
@@ -31,8 +32,8 @@
     <section aria-labelledby="projects">
       <h2 id="projects">專案作品</h2>
       <ul>
-        <li><a href="https://class-management-5v40.onrender.com"><span><strong>班級管理</strong><small>為教學現場開發的班級管理工具。</small></span><span class="source">Web</span></a></li>
-        <li><a href="https://flightticketwebproject.onrender.com"><span><strong>機票價格追蹤</strong><small>追蹤指定航班的票價，在降價時收到通知。</small></span><span class="source">Web</span></a></li>
+        <li><a href="https://class-management-5v40.onrender.com"><span><strong>班級管理</strong><small>為教學現場開發的班級管理工具。</small></span><span class="source">Web</span></a><a class="source" href="https://github.com/CY-Marowak/ClassManagement" aria-label="班級管理 GitHub">GitHub</a></li>
+        <li><a href="https://flightticketwebproject.onrender.com"><span><strong>機票價格追蹤</strong><small>追蹤指定航班的票價，在降價時收到通知。</small></span><span class="source">Web</span></a><a class="source" href="https://github.com/CY-Marowak/FlightTicketProject" aria-label="機票價格追蹤 GitHub">GitHub</a></li>
         <li><a href="https://github.com/CY-Marowak/Clash-of-Code"><span><strong>Clash of Code</strong><small>我為 CodinGame 的限時程式挑戰設計的謎題。</small></span><span class="source">GitHub</span></a></li>
       </ul>
     </section>
