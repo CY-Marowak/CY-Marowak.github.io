@@ -24,6 +24,24 @@
     small { display: block; font-size: 1rem; color: #48505e; margin-top: .2rem }
     .source { font: 500 .875rem/1.4 monospace; color: #364398 }
     @media (max-width: 32rem) { a { align-items: flex-start; flex-direction: column; gap: .5rem } }
+    .featured { display: block; padding-bottom: 1.5rem }
+    .project-row { display: flex; align-items: center }
+    .project-row > a:first-child { flex: 1 }
+    .gallery { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin: 0 .5rem }
+    .flight-gallery { grid-template-columns: 1fr 1fr }
+    .flight-gallery img { aspect-ratio: 1080 / 596; object-position: top }
+    figure { margin: 0; min-width: 0 }
+    .preview { display: block; position: relative; overflow: hidden; background: white; border: 1px solid #cdd4cc; border-radius: .65rem; padding: 0; cursor: zoom-in }
+    .preview img { display: block; width: 100%; object-fit: cover }
+    .dashboard img { aspect-ratio: 2; object-position: right center; transform: scale(1.2); transform-origin: right center }
+    .mascot img { aspect-ratio: 1 }
+    figcaption { margin-top: .5rem; color: #48505e; font-size: .9rem }
+    dialog { max-width: 95vw; max-height: 94vh; padding: .75rem; border: 0; border-radius: .75rem; color: inherit }
+    dialog::backdrop { background: #141923bf }
+    dialog form { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem }
+    dialog button { font: inherit; cursor: pointer; padding: .25rem .75rem }
+    dialog img { display: block; max-width: 100%; max-height: 78vh; margin: auto; object-fit: contain }
+    @media (max-width: 42rem) { .gallery { grid-template-columns: 1fr } }
   </style>
 </head>
 <body>
@@ -32,10 +50,58 @@
     <section aria-labelledby="projects">
       <h2 id="projects">專案作品</h2>
       <ul>
-        <li><a href="https://class-management-5v40.onrender.com"><span><strong>班級管理</strong><small>為教學現場開發的班級管理工具。</small></span><span class="source">Web</span></a><a class="source" href="https://github.com/CY-Marowak/ClassManagement" aria-label="班級管理 GitHub">GitHub</a></li>
-        <li><a href="https://flightticketwebproject.onrender.com"><span><strong>機票價格追蹤</strong><small>追蹤指定航班的票價，在降價時收到通知。</small></span><span class="source">Web</span></a><a class="source" href="https://github.com/CY-Marowak/FlightTicketProject" aria-label="機票價格追蹤 GitHub">GitHub</a></li>
+        <li class="featured">
+          <div class="project-row">
+            <a href="https://class-management-5v40.onrender.com"><span><strong>班級管理</strong><small>老師記錄班級表現、發放點數，學生用點數一起養大班級吉祥物。</small></span><span class="source">開啟網站</span></a>
+            <a class="source" href="https://github.com/CY-Marowak/ClassManagement" aria-label="班級管理 GitHub">GitHub</a>
+          </div>
+          <div class="gallery">
+            <figure>
+              <a class="preview dashboard" href="attatchements/teacher-dashboard.png" aria-label="放大教師工作首頁"><img src="attatchements/teacher-dashboard.png" alt="教師工作首頁列出班級待辦、今日記分與發點數入口"></a>
+              <figcaption>教師端 · 查看班級待辦、記分與發點數</figcaption>
+            </figure>
+            <figure>
+              <a class="preview mascot" href="attatchements/class-mascot.png" aria-label="放大班級吉祥物畫面"><img src="attatchements/class-mascot.png" alt="班級農場裡的幼兔與全班累積的餵食進度"></a>
+              <figcaption>學生端 · 一起餵養班級吉祥物</figcaption>
+            </figure>
+          </div>
+        </li>
+        <li class="featured" id="flight-tracker">
+          <div class="project-row">
+            <a href="https://flightticketwebproject.onrender.com"><span><strong>機票價格追蹤</strong><small>追蹤指定航班的票價，在降價時收到通知。</small></span><span class="source">開啟網站 (伺服器維護中)</span></a>
+            <a class="source" href="https://github.com/CY-Marowak/FlightTicketProject" aria-label="機票價格追蹤 GitHub">GitHub</a>
+          </div>
+          <div class="gallery flight-gallery">
+            <figure>
+              <a class="preview" href="attatchements/flight-search.jpg" aria-label="放大完整航班查詢結果"><img src="attatchements/flight-search.jpg" alt="桃園飛沖繩的航班卡片顯示出發時間、票價與追蹤航班按鈕"></a>
+              <figcaption>查詢航班 · 選擇要追蹤的票價</figcaption>
+            </figure>
+            <figure>
+              <a class="preview" href="attatchements/fare-alert.jpg" aria-label="放大手機降價提醒"><img src="attatchements/fare-alert.jpg" alt="手機收到降價提醒，顯示航班、最新低價與出發日期"></a>
+              <figcaption>降價提醒 · 在手機通知中看到新低價</figcaption>
+            </figure>
+          </div>
+        </li>
       </ul>
     </section>
   </main>
+  <dialog aria-labelledby="preview-title">
+    <form method="dialog"><b id="preview-title"></b><button autofocus>關閉</button></form>
+    <img alt="">
+  </dialog>
+  <script>
+    const viewer = document.querySelector('dialog');
+    for (const preview of document.querySelectorAll('.preview')) {
+      preview.addEventListener('click', event => {
+        if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const fullImage = viewer.querySelector('img');
+        fullImage.src = preview.href;
+        fullImage.alt = preview.querySelector('img').alt;
+        document.querySelector('#preview-title').textContent = preview.nextElementSibling.textContent;
+        viewer.showModal();
+      });
+    }
+  </script>
 </body>
 </html>
